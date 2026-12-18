@@ -1,2 +1,2 @@
-# projekt2studia
-projekt dwa na studiach
+# Czarny Jacek
+Prosta gra blackjack w konsoli
