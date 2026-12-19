@@ -39,26 +39,7 @@ void shuffle(Card deck[], int n)
     }
 }
 
-void startGame(void)
-{
-    srand(time(NULL));
-    Card deck[DECK_SIZE];
-    int i;
 
-    // Initialize the deck of cards
-    for (i = 0; i < DECK_SIZE; i++) {
-        deck[i].rank = (i % 13) + 1;
-        deck[i].suit = i / 13;
-    }
-    shuffle(deck, DECK_SIZE);
-    playerHand.count = 0;
-    dealerHand.count = 0;
-    //first two cards for player and dealer
-    playerHand.cards[playerHand.count++] = deck[CurrentCard++];
-    dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
-    playerHand.cards[playerHand.count++] = deck[CurrentCard++];
-    dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
-}
 
 int countHand(Hand *hand)
 {
@@ -83,10 +64,27 @@ int countHand(Hand *hand)
     return total;
 }
 
-int main(void)
+void startGame(void)
 {
+    srand(time(NULL));
+    Card deck[DECK_SIZE];
     int i;
-    startGame();
+
+    // Initialize the deck of cards
+    for (i = 0; i < DECK_SIZE; i++) {
+        deck[i].rank = (i % 13) + 1;
+        deck[i].suit = i / 13;
+    }
+    shuffle(deck, DECK_SIZE);
+    playerHand.count = 0;
+    dealerHand.count = 0;
+    //first two cards for player and dealer
+    playerHand.cards[playerHand.count++] = deck[CurrentCard++];
+    dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
+    playerHand.cards[playerHand.count++] = deck[CurrentCard++];
+    dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
+
+    //printing cards for player and dealer
     printf("Player's hand: ");
     for (i = 0; i < playerHand.count; i++) {
         printf("%s%s ", RANKS[playerHand.cards[i].rank - 1], SUITS[playerHand.cards[i].suit]);
@@ -95,9 +93,40 @@ int main(void)
     for (i = 0; i < dealerHand.count; i++) {
         printf("%s%s ", RANKS[dealerHand.cards[i].rank - 1], SUITS[dealerHand.cards[i].suit]);
     }
+    //debbuging code
     printf("\nPlayer's hand value: %d\n", countHand(&playerHand));
     printf("Dealer's hand value: %d\n", countHand(&dealerHand));
     printf("Current card index: %d\n", CurrentCard);
+    //end of debbuging code
+
+    //hit stand loop for player
+    for ( ; ; )
+    {
+        printf("Hit or Stand? (h/s): ");
+        char choice;
+        scanf(" %c", &choice);
+        if (choice == 'h') {
+            playerHand.cards[playerHand.count++] = deck[CurrentCard++];
+            countHand(&playerHand);
+            printf("Player's hand: ");
+            for (i = 0; i < playerHand.count; i++) {
+                printf("%s%s ", RANKS[playerHand.cards[i].rank - 1], SUITS[playerHand.cards[i].suit]);
+            }
+            printf("\n");
+            if (countHand(&playerHand) > 21) {
+                printf("Player busts! Dealer wins.\n");
+                break;
+            }
+        } else if (choice == 's') {
+            break;
+        }
+    }
+
+}
+
+int main(void)
+{
+    startGame();
     // printf("Deck of cards:\n");
     // for (i = 0; i < DECK_SIZE; i++) {
     //     printf("%s%s ", RANKS[deck[i].rank], SUITS[deck[i].suit]);
