@@ -14,9 +14,19 @@ static const char *RANKS[14] = {
     "?", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" , "A"
 };
 
+void shuffle(Card deck[], int n)
+{
+    for (int i = n - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+        Card tmp = deck[i];
+        deck[i] = deck[j];
+        deck[j] = tmp;
+    }
+}
+
 int main(void)
 {
-    
+    srand(time(NULL));
     Card deck[DECK_SIZE];
     int i;
 
@@ -25,8 +35,9 @@ int main(void)
         deck[i].suit = i / 13;
     }
 
-    // printf("Deck of cards:\n");
-    // for (i = 0; i < DECK_SIZE; i++) {
-    //     printf("%s%s ", RANKS[deck[i].rank], SUITS[deck[i].suit]);
-    // }
+    shuffle(deck, DECK_SIZE);
+    printf("Deck of cards:\n");
+    for (i = 0; i < DECK_SIZE; i++) {
+        printf("%s%s ", RANKS[deck[i].rank], SUITS[deck[i].suit]);
+    }
 }
