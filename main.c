@@ -25,8 +25,8 @@ Hand dealerHand;
 
 // Function to shuffle the deck of cards
 static const char *SUITS[4] = { "H", "S", "D", "C" };
-static const char *RANKS[14] = {
-    "?", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" , "A"
+static const char *RANKS[13] = {
+    "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"
 };
 // Function to shuffle the deck of cards
 void shuffle(Card deck[], int n)
@@ -60,18 +60,43 @@ void startGame(void)
     dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
 }
 
+int countHand(Hand *hand)
+{
+    int total = 0;
+    int aces = 0;
+    for (int i = 0; i < hand->count; i++) {
+        int rank = hand->cards[i].rank;
+        if (rank >= 2 && rank <= 10) {
+            total += rank;
+        } else if (rank >= 11 && rank <= 13) {
+            total += 10;
+        } else if (rank == 1) { // Ace
+            total += 11;
+            aces++;
+        }
+    }
+    // Adjust for Aces if total is greater than 21
+    while (total > 21 && aces > 0) {
+        total -= 10;
+        aces--;
+    }
+    return total;
+}
+
 int main(void)
 {
     int i;
     startGame();
     printf("Player's hand: ");
     for (i = 0; i < playerHand.count; i++) {
-        printf("%s%s ", RANKS[playerHand.cards[i].rank], SUITS[playerHand.cards[i].suit]);
+        printf("%s%s ", RANKS[playerHand.cards[i].rank - 1], SUITS[playerHand.cards[i].suit]);
     }
     printf("\nDealer's hand: ");
     for (i = 0; i < dealerHand.count; i++) {
-        printf("%s%s ", RANKS[dealerHand.cards[i].rank], SUITS[dealerHand.cards[i].suit]);
+        printf("%s%s ", RANKS[dealerHand.cards[i].rank - 1], SUITS[dealerHand.cards[i].suit]);
     }
+    printf("\nPlayer's hand value: %d\n", countHand(&playerHand));
+    printf("Dealer's hand value: %d\n", countHand(&dealerHand));
     printf("Current card index: %d\n", CurrentCard);
     // printf("Deck of cards:\n");
     // for (i = 0; i < DECK_SIZE; i++) {
