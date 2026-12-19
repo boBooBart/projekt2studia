@@ -3,17 +3,32 @@
 #include <string.h>
 #include <stdio.h>
 #define DECK_SIZE 52
+#define MAX_HAND 12
 
+int CurrentCard = 0; // Index of the current card in the deck
+
+// Define a structure to represent a card
 typedef struct {
     int rank; /* 1 = As, 2..10, 11 = J, 12 = Q, 13 = K */
     int suit; /* 0..3 */
 } Card;
+// Define a structure to represent a hand of cards
+typedef struct {
+    Card cards[MAX_HAND];
+    int count;
+} Hand;
  
+
+//Initialize hands for player and dealer
+Hand playerHand;
+Hand dealerHand;
+
+// Function to shuffle the deck of cards
 static const char *SUITS[4] = { "H", "S", "D", "C" };
 static const char *RANKS[14] = {
     "?", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" , "A"
 };
-
+// Function to shuffle the deck of cards
 void shuffle(Card deck[], int n)
 {
     for (int i = n - 1; i > 0; i--) {
@@ -24,20 +39,37 @@ void shuffle(Card deck[], int n)
     }
 }
 
+
 int main(void)
 {
     srand(time(NULL));
     Card deck[DECK_SIZE];
     int i;
 
+    // Initialize the deck of cards
     for (i = 0; i < DECK_SIZE; i++) {
         deck[i].rank = (i % 13) + 1;
         deck[i].suit = i / 13;
     }
-
     shuffle(deck, DECK_SIZE);
-    printf("Deck of cards:\n");
-    for (i = 0; i < DECK_SIZE; i++) {
-        printf("%s%s ", RANKS[deck[i].rank], SUITS[deck[i].suit]);
+    playerHand.count = 0;
+    dealerHand.count = 0;
+    //first two cards for player and dealer
+    playerHand.cards[playerHand.count++] = deck[CurrentCard++];
+    dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
+    playerHand.cards[playerHand.count++] = deck[CurrentCard++];
+    dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
+    printf("Player's hand: ");
+    for (i = 0; i < playerHand.count; i++) {
+        printf("%s%s ", RANKS[playerHand.cards[i].rank], SUITS[playerHand.cards[i].suit]);
     }
+    printf("\nDealer's hand: ");
+    for (i = 0; i < dealerHand.count; i++) {
+        printf("%s%s ", RANKS[dealerHand.cards[i].rank], SUITS[dealerHand.cards[i].suit]);
+    }
+    printf("Current card index: %d\n", CurrentCard);
+    // printf("Deck of cards:\n");
+    // for (i = 0; i < DECK_SIZE; i++) {
+    //     printf("%s%s ", RANKS[deck[i].rank], SUITS[deck[i].suit]);
+    // }
 }
