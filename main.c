@@ -115,18 +115,42 @@ void startGame(void)
             printf("\n");
             if (countHand(&playerHand) > 21) {
                 printf("Player busts! Dealer wins.\n");
-                break;
+                CurrentCard = 0;
+                return;
             }
         } else if (choice == 's') {
             break;
         }
     }
 
+    while (countHand(&dealerHand) < 17) {
+        dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
+        countHand(&dealerHand);
+        if (countHand(&dealerHand) > 21) {
+            printf("Dealer busts! Player wins.\n");
+            CurrentCard = 0;
+            return;
+        }
+        printf("Dealer's hand: ");
+        for (i = 0; i < dealerHand.count; i++) {
+            printf("%s%s ", RANKS[dealerHand.cards[i].rank - 1], SUITS[dealerHand.cards[i].suit]);
+        }
+        printf("\n");
+    }
+
+    if (countHand(&playerHand) <= 21 && (countHand(&dealerHand) > 21 || countHand(&playerHand) > countHand(&dealerHand))) {
+        printf("Player wins!\n");
+    } else {
+        printf("Dealer wins!\n");
+    }
+    CurrentCard = 0;
+    return; // Reset the current card index for the next game
 }
 
 int main(void)
 {
     startGame();
+    
     // printf("Deck of cards:\n");
     // for (i = 0; i < DECK_SIZE; i++) {
     //     printf("%s%s ", RANKS[deck[i].rank], SUITS[deck[i].suit]);
