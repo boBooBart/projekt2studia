@@ -39,8 +39,7 @@ void shuffle(Card deck[], int n)
     }
 }
 
-
-int main(void)
+void startGame(void)
 {
     srand(time(NULL));
     Card deck[DECK_SIZE];
@@ -59,6 +58,12 @@ int main(void)
     dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
     playerHand.cards[playerHand.count++] = deck[CurrentCard++];
     dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
+}
+
+int main(void)
+{
+    int i;
+    startGame();
     printf("Player's hand: ");
     for (i = 0; i < playerHand.count; i++) {
         printf("%s%s ", RANKS[playerHand.cards[i].rank], SUITS[playerHand.cards[i].suit]);
@@ -72,4 +77,5 @@ int main(void)
     // for (i = 0; i < DECK_SIZE; i++) {
     //     printf("%s%s ", RANKS[deck[i].rank], SUITS[deck[i].suit]);
     // }
+    return 0;
 }
