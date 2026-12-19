@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <time.h>
-#include <string.h>
+//#include <string.h>
 #include <stdio.h>
 #define DECK_SIZE 52
 #define MAX_HAND 12
@@ -64,6 +64,25 @@ int countHand(Hand *hand)
     return total;
 }
 
+void printInfo()
+{
+    int i;
+    //printing cards for player and dealer
+    printf("Player's hand: ");
+    for (i = 0; i < playerHand.count; i++) {
+        printf("%s%s ", RANKS[playerHand.cards[i].rank - 1], SUITS[playerHand.cards[i].suit]);
+    }
+    printf("\nDealer's hand: ");
+    for (i = 0; i < dealerHand.count; i++) {
+        printf("%s%s ", RANKS[dealerHand.cards[i].rank - 1], SUITS[dealerHand.cards[i].suit]);
+    }
+    //debbuging code
+    printf("\nPlayer's hand value: %d\n", countHand(&playerHand));
+    printf("Dealer's hand value: %d\n", countHand(&dealerHand));
+    printf("Current card index: %d\n", CurrentCard);
+    //end of debbuging code
+}
+
 void startGame(void)
 {
     srand(time(NULL));
@@ -84,20 +103,7 @@ void startGame(void)
     playerHand.cards[playerHand.count++] = deck[CurrentCard++];
     dealerHand.cards[dealerHand.count++] = deck[CurrentCard++];
 
-    //printing cards for player and dealer
-    printf("Player's hand: ");
-    for (i = 0; i < playerHand.count; i++) {
-        printf("%s%s ", RANKS[playerHand.cards[i].rank - 1], SUITS[playerHand.cards[i].suit]);
-    }
-    printf("\nDealer's hand: ");
-    for (i = 0; i < dealerHand.count; i++) {
-        printf("%s%s ", RANKS[dealerHand.cards[i].rank - 1], SUITS[dealerHand.cards[i].suit]);
-    }
-    //debbuging code
-    printf("\nPlayer's hand value: %d\n", countHand(&playerHand));
-    printf("Dealer's hand value: %d\n", countHand(&dealerHand));
-    printf("Current card index: %d\n", CurrentCard);
-    //end of debbuging code
+    printInfo();
 
     //hit stand loop for player
     for ( ; ; )
@@ -140,6 +146,8 @@ void startGame(void)
 
     if (countHand(&playerHand) <= 21 && (countHand(&dealerHand) > 21 || countHand(&playerHand) > countHand(&dealerHand))) {
         printf("Player wins!\n");
+    } else if (countHand(&playerHand) == countHand(&dealerHand)) {
+        printf("It's a tie!\n");
     } else {
         printf("Dealer wins!\n");
     }
@@ -150,6 +158,7 @@ void startGame(void)
 int main(void)
 {
     startGame();
+    printInfo();
     
     // printf("Deck of cards:\n");
     // for (i = 0; i < DECK_SIZE; i++) {
